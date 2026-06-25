@@ -1,4 +1,4 @@
-import type { IJobInfo, IJobRepository } from "@domain/job/job.interface";
+import type { IJobInfo, IJobRepository } from "@domain/interfaces/job-repository.interface";
 import type { Job } from "@domain/job/job.entity";
 
 export class JobInMemoryRepository implements IJobRepository {

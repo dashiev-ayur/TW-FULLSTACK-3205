@@ -5,7 +5,7 @@ import { GetJobQuery } from "./get-job.query";
 
 import { JOB_REPOSITORY } from "@domain/tokens";
 import { Job } from "@domain/job/job.entity";
-import type { IJobRepository } from "@domain/job/job.interface";
+import type { IJobRepository } from "@domain/interfaces/job-repository.interface";
 
 @QueryHandler(GetJobQuery)
 export class GetJobHandler implements IQueryHandler<GetJobQuery> {

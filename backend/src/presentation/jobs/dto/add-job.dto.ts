@@ -1,4 +1,4 @@
-import { IJobInfo } from "@domain/job/job.interface";
+import { IJobInfo } from "@domain/interfaces/job-repository.interface";
 import { IsArray, IsString, IsNotEmpty } from "class-validator";
 
 export class AddJobDto {

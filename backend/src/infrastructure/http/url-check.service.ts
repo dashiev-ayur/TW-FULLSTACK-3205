@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { IUrlChecker, IUrlCheckerResult } from "@domain/job/job.interface";
+import { IUrlChecker, IUrlCheckerResult } from "@domain/interfaces/url-checker.interface";
 
 @Injectable()
 export class UrlCheckService implements IUrlChecker {

@@ -1,14 +1,14 @@
-import { JobItemStatus } from "../shared/job-status";
-import { v4 as uuidv4 } from 'uuid';
-import { IJobInfo } from "./job.interface";
+import { JobItemStatus } from "../enum/job-item-status.enum";
+import { IJobInfo } from "../interfaces/job-repository.interface";
 
 export class Job {
-  public readonly jobId: string = uuidv4();
+  public readonly jobId: string;
   public readonly jobList: JobListItem[];
 
-  constructor(urls: string[]) {
+  constructor(jobId: string, urls: string[]) {
+    this.jobId = jobId;
     this.jobList = urls.map((url) => new JobListItem(url));
-   }
+  }
 
   getJobInfo(): IJobInfo {
     return {
@@ -20,13 +20,13 @@ export class Job {
 
 export class JobListItem {
   public readonly url: string;
-  public status: JobItemStatus;
-  public httpStatusCode: number | null;
-  public message: string | null;
-  public readonly createdAt: Date = new Date();
-  public rqStartedAt: Date | null;
-  public rqFinishedAt: Date | null;
-  public rqDuration: number | null;
+  private readonly createdAt: Date = new Date();
+  private status: JobItemStatus;
+  private httpStatusCode: number | null;
+  private message: string | null;
+  private rqStartedAt: Date | null;
+  private rqFinishedAt: Date | null;
+  private rqDuration: number | null;
 
   constructor(url: string) {
     this.url = url;
@@ -36,5 +36,28 @@ export class JobListItem {
     this.rqStartedAt = null;
     this.rqFinishedAt = null;
     this.rqDuration = null;
+  }
+
+  processStart(): void {
+    this.status = JobItemStatus.IN_PROGRESS;
+    this.rqStartedAt = new Date();
+  }
+
+  processEnd(): void {
+    this.status = JobItemStatus.COMPLETED;
+    this.rqFinishedAt = new Date();
+    if (!this.rqStartedAt)
+      throw new Error('Process end error: start time is not set');
+    this.rqDuration = this.rqFinishedAt.getTime() - this.rqStartedAt.getTime();
+  }
+
+  processError(error: string): void {
+    this.status = JobItemStatus.FAILED;
+    this.httpStatusCode = null;
+    this.message = error;
+    this.rqFinishedAt = new Date();
+    if (!this.rqStartedAt)
+      throw new Error('Process error: start time is not set');
+    this.rqDuration = this.rqFinishedAt.getTime() - this.rqStartedAt.getTime();
   }
 }

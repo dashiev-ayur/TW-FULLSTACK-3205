@@ -6,7 +6,7 @@ import { GetJobsQuery } from "@application/job/queries/get-jobs.query";
 import { Param } from "@nestjs/common";
 import { Job } from "@domain/job/job.entity";
 import { GetJobQuery } from "@application/job/queries/get-job.query";
-import { IJobInfo } from "@domain/job/job.interface";
+import { IJobInfo } from "@domain/interfaces/job-repository.interface";
 
 @Controller('jobs')
 export class JobsController {
