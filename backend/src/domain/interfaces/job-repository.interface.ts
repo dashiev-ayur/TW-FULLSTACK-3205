@@ -3,7 +3,7 @@ import { Job } from "../job/job.entity";
 
 export interface IJobRepository {
     addJob(job: Job): Promise<Job>;
-    
+    updateJob(job: Job): Promise<void>;
     deleteJob(id: string): Promise<void>;
     getJobs(): Promise<Job[]>;
     getJobById(id: string): Promise<Job | null>;

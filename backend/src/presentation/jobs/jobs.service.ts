@@ -1,6 +1,6 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { CommandBus, QueryBus } from "@nestjs/cqrs";
-import { AddJobResponseDto, JobItemResponseDto, JobsItemResponseDto } from "./jobs.dto";
+import { AddJobResponseDto, CancelJobResponseDto, JobItemResponseDto, JobsItemResponseDto } from "./jobs.dto";
 
 import { Job, JobListItem } from "@domain/job/job.entity";
 import { IJobItemInfo } from "@domain/interfaces/job-repository.interface";
@@ -8,6 +8,7 @@ import { IJobItemInfo } from "@domain/interfaces/job-repository.interface";
 import { GetJobsQuery } from "@application/job/queries/get-jobs.query";
 import { JobItemStatus } from "@domain/enum/job-item-status.enum";
 import { AddJobCommand } from "@application/job/commands/add-job.command";
+import { CancelJobCommand } from "@application/job/commands/cancel-job.command";
 import { GetJobQuery } from "@application/job/queries/get-job.query";
 
 @Injectable()
@@ -45,7 +46,8 @@ export class JobsService {
 
     async getJob(jobId: string): Promise<JobItemResponseDto[]> {
         const job: Job = await this.queryBus.execute(new GetJobQuery(jobId));
-        if(!job) return [];
+        if(!job) throw new NotFoundException('Job not found');
+
         const list: JobItemResponseDto[] = job?.jobList.map((item: JobListItem) => {
             const jobItemInfo: IJobItemInfo = item.getJobItemInfo();
             return {
@@ -59,5 +61,16 @@ export class JobsService {
             };
         });
         return list
+    }
+
+    async cancelJob(jobId: string): Promise<CancelJobResponseDto> {
+        try{
+            await this.commandBus.execute(new CancelJobCommand(jobId));
+            return {
+                message: 'Job cancelled',
+            };
+        } catch (error) {
+            throw new NotFoundException(error.message);
+        }
     }
 }

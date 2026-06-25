@@ -18,6 +18,7 @@ import { UuidService } from '@infrastructure/uuid/uuid.service';
 
 import { JobsController } from '@presentation/jobs/jobs.controller';
 import { JobsService } from '@presentation/jobs/jobs.service';
+import { CancelJobHandler } from '@application/job/commands/cancel-job.handler';
 
 @Module({
   imports: [CqrsModule],
@@ -25,11 +26,15 @@ import { JobsService } from '@presentation/jobs/jobs.service';
   providers: [
     AppService,
     JobsService,
+
     AddJobHandler,
+    CancelJobHandler,
+
     GetJobsHandler,
     GetJobHandler,
     JobCreatedHandler,
     JobProcessorService,
+
     UrlCheckService,
     UuidService,
     {

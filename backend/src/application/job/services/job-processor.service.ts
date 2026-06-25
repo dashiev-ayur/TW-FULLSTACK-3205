@@ -26,16 +26,21 @@ export class JobProcessorService {
         }
         const limit = pLimit(CONCURRENCY_PER_JOB);
         await Promise.all(
-            job.jobList.map((item) => limit(() => this.processItem(item))),
+            job.jobList
+                .filter((item) => !item.isCancelled())
+                .map((item) => limit(() => this.processItem(item))),
         );
     }
 
     private async processItem(item: JobListItem): Promise<void> {
+        if (item.isCancelled()) return;
+
         item.processStart();
         const result = await this.urlChecker.check(item.url);
 
         // задержка перед сохранением 0–10 сек
         await this.sleep(Math.random() * MAX_DELAY_MS);
+        if (item.isCancelled()) return;
 
         if (result.errorMessage === null) {
             item.processEnd(result.statusCode);

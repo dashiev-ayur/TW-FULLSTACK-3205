@@ -19,6 +19,10 @@ export class JobInMemoryRepository implements IJobRepository {
         return job;
     }
 
+    async updateJob(job: Job): Promise<void> {
+        this.jobs = this.jobs.map((j) => j.jobId === job.jobId ? job : j);
+    }
+
     async deleteJob(jobId: string): Promise<void> {
         this.jobs = this.jobs.filter((job) => job.jobId !== jobId);
     }

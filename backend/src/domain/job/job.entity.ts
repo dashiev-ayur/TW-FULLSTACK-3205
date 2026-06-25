@@ -16,6 +16,12 @@ export class Job {
       jobList: this.jobList.map((item) => item.getJobItemInfo()),
     };
   }
+
+  cancel(): void {
+    this.jobList.forEach((item) => {
+      if (item.canCancelled()) item.cancel();
+    });
+  }
 }
 
 export class JobListItem {
@@ -51,12 +57,22 @@ export class JobListItem {
     };
   }
 
+  isCancelled(): boolean {
+    return this.status === JobItemStatus.CANCELLED;
+  }
+
+  canCancelled(): boolean {
+    return this.status === JobItemStatus.PENDING || this.status === JobItemStatus.IN_PROGRESS;
+  }
+
   processStart(): void {
     this.status = JobItemStatus.IN_PROGRESS;
     this.rqStartedAt = new Date();
   }
 
   processEnd(httpStatusCode: number | null): void {
+    if (this.status === JobItemStatus.CANCELLED) return;
+    
     this.status = JobItemStatus.COMPLETED;
     this.httpStatusCode = httpStatusCode;
     this.rqFinishedAt = new Date();
@@ -66,12 +82,26 @@ export class JobListItem {
   }
 
   processError(error: string): void {
+    if (this.status === JobItemStatus.CANCELLED) return;
+
     this.status = JobItemStatus.FAILED;
     this.httpStatusCode = null;
     this.message = error;
+
+    if (this.rqStartedAt) {
+      this.rqFinishedAt = new Date();
+      this.rqDuration = this.rqFinishedAt.getTime() - this.rqStartedAt.getTime();
+    }
+  }
+
+  cancel(): void {
+    this.status = JobItemStatus.CANCELLED;
+    this.httpStatusCode = null;
+    this.message = 'Job cancelled';
     this.rqFinishedAt = new Date();
-    if (!this.rqStartedAt)
-      throw new Error('Process error: start time is not set');
-    this.rqDuration = this.rqFinishedAt.getTime() - this.rqStartedAt.getTime();
+    if (this.rqStartedAt) {
+      this.rqFinishedAt = new Date();
+      this.rqDuration = this.rqFinishedAt.getTime() - this.rqStartedAt.getTime();
+    }
   }
 }

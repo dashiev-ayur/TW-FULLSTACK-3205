@@ -28,3 +28,7 @@ export class JobItemResponseDto {
     endedAt?: Date | null;
     duration?: number | null;
 }
+
+export class CancelJobResponseDto {
+    message: string;
+}
