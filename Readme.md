@@ -4,4 +4,12 @@
 
 REST API для асинхронной проверки списка URL и фронтенд-приложение для работы с этим API.
 Стек: NestJs, React, in-memory DB.
-+ Упаковка в Dockerfile + docker-compose (Запуск одной командой)
+
+- Упаковка в Dockerfile + docker-compose (Запуск одной командой)
+
+Для проверки: 
+
+```bash
+docker compose up --build     
+```
+

@@ -4,8 +4,7 @@
     "private": true,
     "description": "Сервис асинхронной проверки списка URL",
     "scripts": {
-      "dev": "pnpm run --parallel /dev$/",
-      "devconc": "concurrently -n backend,frontend -c blue,green --pad-prefix --timestamp-format HH:mm:ss -k \"pnpm --filter backend start:dev\" \"pnpm --filter frontend dev\"",
+      "dev": "concurrently -n backend,frontend -c blue,green --pad-prefix --timestamp-format HH:mm:ss -k \"pnpm --filter backend start:dev\" \"pnpm --filter frontend dev\"",
       "dev:backend": "pnpm --filter backend start:dev",
       "dev:frontend": "pnpm --filter frontend dev",
       "build": "pnpm -r build",
