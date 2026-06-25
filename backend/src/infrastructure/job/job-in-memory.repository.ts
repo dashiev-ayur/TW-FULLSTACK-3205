@@ -13,8 +13,10 @@ export class JobInMemoryRepository implements IJobRepository {
         return this.jobs;
     }
 
-    async getJobById(jobId: string): Promise<Job | null> {
-        return this.jobs.find((job) => job.jobId === jobId) || null;
+    async getJobById(jobId: string): Promise<IJobInfo | null> {
+        const job = this.jobs.find((job) => job.jobId === jobId) || null;
+        if (!job) return null;
+        return job.getJobInfo();
     }
 
     async deleteJob(jobId: string): Promise<void> {

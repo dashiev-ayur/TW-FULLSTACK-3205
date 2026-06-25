@@ -1,9 +1,9 @@
 import { JobItemStatus } from "../enum/job-item-status.enum";
-import { IJobInfo } from "../interfaces/job-repository.interface";
+import { IJobInfo, IJobItemInfo } from "../interfaces/job-repository.interface";
 
 export class Job {
   public readonly jobId: string;
-  public readonly jobList: JobListItem[];
+  private readonly jobList: JobListItem[];
 
   constructor(jobId: string, urls: string[]) {
     this.jobId = jobId;
@@ -13,7 +13,7 @@ export class Job {
   getJobInfo(): IJobInfo {
     return {
       jobId: this.jobId,
-      jobList: this.jobList,
+      jobList: this.jobList.map((item) => item.getJobItemInfo()),
     };
   }
 }
@@ -36,6 +36,19 @@ export class JobListItem {
     this.rqStartedAt = null;
     this.rqFinishedAt = null;
     this.rqDuration = null;
+  }
+
+  getJobItemInfo(): IJobItemInfo {
+    return {
+      url: this.url,
+      createdAt: this.createdAt,
+      status: this.status,
+      httpStatusCode: this.httpStatusCode,
+      message: this.message,
+      rqStartedAt: this.rqStartedAt,
+      rqFinishedAt: this.rqFinishedAt,
+      rqDuration: this.rqDuration,
+    };
   }
 
   processStart(): void {

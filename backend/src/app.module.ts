@@ -17,12 +17,14 @@ import { UrlCheckService } from '@infrastructure/http/url-check.service';
 import { UuidService } from '@infrastructure/uuid/uuid.service';
 
 import { JobsController } from '@presentation/jobs/jobs.controller';
+import { JobsService } from '@presentation/jobs/jobs.service';
 
 @Module({
   imports: [CqrsModule],
   controllers: [AppController, JobsController],
   providers: [
     AppService,
+    JobsService,
     AddJobHandler,
     GetJobsHandler,
     GetJobHandler,

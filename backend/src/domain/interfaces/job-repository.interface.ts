@@ -1,14 +1,26 @@
-import { Job, JobListItem } from "../job/job.entity";
+import { JobItemStatus } from "@domain/enum/job-item-status.enum";
+import { Job } from "../job/job.entity";
 
 export interface IJobRepository {
     addJob(job: Job): Promise<IJobInfo>;
     
     deleteJob(id: string): Promise<void>;
     getJobs(): Promise<Job[]>;
-    getJobById(id: string): Promise<Job | null>;
+    getJobById(id: string): Promise<IJobInfo | null>;
 }
 
 export interface IJobInfo {
     jobId: string;
-    jobList: JobListItem[];
+    jobList: IJobItemInfo[];
+}
+
+export interface IJobItemInfo {
+    url: string;
+    createdAt: Date;
+    status: JobItemStatus;
+    httpStatusCode: number | null;
+    message: string | null;
+    rqStartedAt: Date | null;
+    rqFinishedAt: Date | null;
+    rqDuration: number | null;
 }
