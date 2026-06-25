@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import pLimit from 'p-limit';
 
-import { JOB_REPOSITORY, URL_CHECKER } from '@domain/tokens';
+import { JOB_REPOSITORY, URL_CHECKER } from '@application/di-tokens';
 import { JobListItem } from '@domain/job/job.entity';
 import type { IJobRepository } from '@domain/interfaces/job-repository.interface';
 import type { IUrlChecker } from '@domain/interfaces/url-checker.interface';
@@ -38,7 +38,7 @@ export class JobProcessorService {
         await this.sleep(Math.random() * MAX_DELAY_MS);
 
         if (result.errorMessage === null) {
-            item.processEnd();
+            item.processEnd(result.statusCode);
         } else {
             item.processError(result.errorMessage);
         }

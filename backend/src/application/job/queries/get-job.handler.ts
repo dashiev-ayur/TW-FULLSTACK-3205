@@ -3,7 +3,7 @@ import { IQueryHandler, QueryHandler } from "@nestjs/cqrs";
 
 import { GetJobQuery } from "./get-job.query";
 
-import { JOB_REPOSITORY } from "@domain/tokens";
+import { JOB_REPOSITORY } from "@application/di-tokens";
 import { Job } from "@domain/job/job.entity";
 import type { IJobRepository } from "@domain/interfaces/job-repository.interface";
 

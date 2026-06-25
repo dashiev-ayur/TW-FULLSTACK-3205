@@ -4,7 +4,7 @@ import { Inject } from "@nestjs/common";
 import { AddJobCommand } from "./add-job.command";
 import { JobCreatedEvent } from "../events/job-created.event";
 
-import { JOB_REPOSITORY, UUID_GENERATOR } from "@domain/tokens";
+import { JOB_REPOSITORY, UUID_GENERATOR } from "@application/di-tokens";
 import { Job } from "@domain/job/job.entity";
 import type { IJobInfo, IJobRepository } from "@domain/interfaces/job-repository.interface";
 import type { IUuidGenerator } from "@domain/interfaces/uuid.interface";

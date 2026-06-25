@@ -43,8 +43,9 @@ export class JobListItem {
     this.rqStartedAt = new Date();
   }
 
-  processEnd(): void {
+  processEnd(httpStatusCode: number | null): void {
     this.status = JobItemStatus.COMPLETED;
+    this.httpStatusCode = httpStatusCode;
     this.rqFinishedAt = new Date();
     if (!this.rqStartedAt)
       throw new Error('Process end error: start time is not set');
