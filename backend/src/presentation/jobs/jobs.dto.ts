@@ -14,21 +14,17 @@ export class AddJobResponseDto {
 
 export class JobsItemResponseDto {
     id: string;
-    createdAt: Date;
-    status: JobItemStatus;
-    count: number;
-    completed: number;
-    failed: number;
+    list: JobItemResponseDto[];
 }
 
-export class JobResponseDto {
-    id: string;
+export class JobItemResponseDto {
     url: string;
     status: JobItemStatus;
-    httpStatusCode: number | null;
-    message: string | null;
+    
+    httpStatusCode?: number | null;
+    message?: string | null;
 
-    startedAt: Date | null;
-    endedAt: Date | null;
-    duration: number | null;
+    startedAt?: Date | null;
+    endedAt?: Date | null;
+    duration?: number | null;
 }

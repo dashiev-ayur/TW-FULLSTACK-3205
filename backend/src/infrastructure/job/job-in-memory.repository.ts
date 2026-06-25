@@ -1,22 +1,22 @@
-import type { IJobInfo, IJobRepository } from "@domain/interfaces/job-repository.interface";
+import type { IJobRepository } from "@domain/interfaces/job-repository.interface";
 import type { Job } from "@domain/job/job.entity";
 
 export class JobInMemoryRepository implements IJobRepository {
     private jobs: Job[] = [];
 
-    async addJob(job: Job): Promise<IJobInfo> {
+    async addJob(job: Job): Promise<Job> {
         this.jobs.push(job);
-        return job.getJobInfo();
+        return job;
     }
 
     async getJobs(): Promise<Job[]> {
         return this.jobs;
     }
 
-    async getJobById(jobId: string): Promise<IJobInfo | null> {
+    async getJobById(jobId: string): Promise<Job | null> {
         const job = this.jobs.find((job) => job.jobId === jobId) || null;
         if (!job) return null;
-        return job.getJobInfo();
+        return job;
     }
 
     async deleteJob(jobId: string): Promise<void> {

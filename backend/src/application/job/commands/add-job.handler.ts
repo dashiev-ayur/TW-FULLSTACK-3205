@@ -17,14 +17,15 @@ export class AddJobHandler implements ICommandHandler<AddJobCommand> {
         @Inject(UUID_GENERATOR)
         private readonly uuidGenerator: IUuidGenerator,
         private readonly eventBus: EventBus,
-      ) {}
-    
-    async execute(command: AddJobCommand): Promise<IJobInfo> {
+    ) { }
+
+    async execute(command: AddJobCommand): Promise<Job> {
         // console.log(command);
         const { urls } = command;
-        const newJob = new Job(this.uuidGenerator.generate(), urls);
-        const jobInfo = await this.jobRepository.addJob(newJob);
-        this.eventBus.publish(new JobCreatedEvent(jobInfo.jobId));
-        return jobInfo;
+        const job = await this.jobRepository.addJob(
+            new Job(this.uuidGenerator.generate(), urls)
+        );
+        this.eventBus.publish(new JobCreatedEvent(job.jobId));
+        return job;
     }
 }

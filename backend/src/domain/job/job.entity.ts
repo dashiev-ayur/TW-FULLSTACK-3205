@@ -3,7 +3,7 @@ import { IJobInfo, IJobItemInfo } from "../interfaces/job-repository.interface";
 
 export class Job {
   public readonly jobId: string;
-  private readonly jobList: JobListItem[];
+  public readonly jobList: JobListItem[];
 
   constructor(jobId: string, urls: string[]) {
     this.jobId = jobId;

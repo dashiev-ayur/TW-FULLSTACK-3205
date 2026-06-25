@@ -2,11 +2,11 @@ import { JobItemStatus } from "@domain/enum/job-item-status.enum";
 import { Job } from "../job/job.entity";
 
 export interface IJobRepository {
-    addJob(job: Job): Promise<IJobInfo>;
+    addJob(job: Job): Promise<Job>;
     
     deleteJob(id: string): Promise<void>;
     getJobs(): Promise<Job[]>;
-    getJobById(id: string): Promise<IJobInfo | null>;
+    getJobById(id: string): Promise<Job | null>;
 }
 
 export interface IJobInfo {

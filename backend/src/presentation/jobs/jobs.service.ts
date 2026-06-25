@@ -1,8 +1,9 @@
 import { Injectable } from "@nestjs/common";
 import { CommandBus, QueryBus } from "@nestjs/cqrs";
-import { AddJobResponseDto, JobResponseDto, JobsItemResponseDto } from "./jobs.dto";
+import { AddJobResponseDto, JobItemResponseDto, JobsItemResponseDto } from "./jobs.dto";
 
-import { IJobInfo, IJobItemInfo } from "@domain/interfaces/job-repository.interface";
+import { Job, JobListItem } from "@domain/job/job.entity";
+import { IJobItemInfo } from "@domain/interfaces/job-repository.interface";
 
 import { GetJobsQuery } from "@application/job/queries/get-jobs.query";
 import { JobItemStatus } from "@domain/enum/job-item-status.enum";
@@ -28,28 +29,33 @@ export class JobsService {
         const list: JobsItemResponseDto[] = jobs.map((job) => {
             return {
                 id: job.jobId,
-                createdAt: job.createdAt,
-                status: job.status,
                 count: job.jobList.length,
                 completed: job.jobList.filter((item) => item.status === JobItemStatus.COMPLETED).length,
                 failed: job.jobList.filter((item) => item.status === JobItemStatus.FAILED).length,
+                list: job.jobList.map((item) => {
+                    return {
+                        url: item.url,
+                        status: item.status,
+                    };
+                }),
             };
         });
         return list;
     }
 
-    async getJob(jobId: string): Promise<JobResponseDto[]> {
-        const jobInfo: IJobInfo = await this.queryBus.execute(new GetJobQuery(jobId));
-        const list: JobResponseDto[] = jobInfo?.jobList.map((item:IJobItemInfo) => {
+    async getJob(jobId: string): Promise<JobItemResponseDto[]> {
+        const job: Job = await this.queryBus.execute(new GetJobQuery(jobId));
+        if(!job) return [];
+        const list: JobItemResponseDto[] = job?.jobList.map((item: JobListItem) => {
+            const jobItemInfo: IJobItemInfo = item.getJobItemInfo();
             return {
-                id: item.url,
-                url: item.url,
-                status: item.status,
-                httpStatusCode: item.httpStatusCode,
-                message: item.message,
-                startedAt: item.rqStartedAt,
-                endedAt: item.rqFinishedAt,
-                duration: item.rqDuration,
+                url: jobItemInfo.url,
+                status: jobItemInfo.status,
+                httpStatusCode: jobItemInfo.httpStatusCode,
+                message: jobItemInfo.message,
+                startedAt: jobItemInfo.rqStartedAt,
+                endedAt: jobItemInfo.rqFinishedAt,
+                duration: jobItemInfo.rqDuration,
             };
         });
         return list
