@@ -2,8 +2,6 @@ import { JobItemStatus } from "../shared/job-status";
 import { v4 as uuidv4 } from 'uuid';
 import { IJobInfo } from "./job.interface";
 
-export const JOB_REPOSITORY = Symbol('JOB_REPOSITORY');
-
 export class Job {
   public readonly jobId: string = uuidv4();
   public readonly jobList: JobListItem[];

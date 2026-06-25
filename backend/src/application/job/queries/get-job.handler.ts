@@ -1,9 +1,11 @@
-import { Job, JOB_REPOSITORY } from "@domain/job/job.entity";
-import { IQueryHandler, QueryHandler } from "@nestjs/cqrs";
-import { GetJobsQuery } from "./get-jobs.query";
 import { Inject } from "@nestjs/common";
-import type { IJobRepository } from "@domain/job/job.interface";
+import { IQueryHandler, QueryHandler } from "@nestjs/cqrs";
+
 import { GetJobQuery } from "./get-job.query";
+
+import { JOB_REPOSITORY } from "@domain/tokens";
+import { Job } from "@domain/job/job.entity";
+import type { IJobRepository } from "@domain/job/job.interface";
 
 @QueryHandler(GetJobQuery)
 export class GetJobHandler implements IQueryHandler<GetJobQuery> {

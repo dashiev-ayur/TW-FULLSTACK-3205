@@ -8,6 +8,16 @@ export interface IJobRepository {
     getJobById(id: string): Promise<Job | null>;
 }
 
+export interface IUrlChecker {
+    check(url: string): Promise<IUrlCheckerResult>;
+}
+
+export interface IUrlCheckerResult {
+    url: string;
+    statusCode: number | null;
+    errorMessage: string | null;
+}
+
 export interface IJobInfo {
     jobId: string;
     jobList: JobListItem[];

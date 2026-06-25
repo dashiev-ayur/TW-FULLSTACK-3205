@@ -1,10 +1,12 @@
 import { CommandHandler, EventBus, ICommandHandler } from "@nestjs/cqrs";
 import { Inject } from "@nestjs/common";
 
-import { Job, JOB_REPOSITORY } from "@domain/job/job.entity";
-import type { IJobInfo, IJobRepository } from "@domain/job/job.interface";
 import { AddJobCommand } from "./add-job.command";
 import { JobCreatedEvent } from "../events/job-created.event";
+
+import { JOB_REPOSITORY } from "@domain/tokens";
+import { Job } from "@domain/job/job.entity";
+import type { IJobInfo, IJobRepository } from "@domain/job/job.interface";
 
 @CommandHandler(AddJobCommand)
 export class AddJobHandler implements ICommandHandler<AddJobCommand> {
