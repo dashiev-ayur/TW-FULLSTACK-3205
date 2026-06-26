@@ -1,0 +1,1 @@
+export { JournalLogoIcon } from './JournalLogoIcon'
