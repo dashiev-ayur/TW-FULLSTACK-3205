@@ -5,6 +5,7 @@ import { JOB_REPOSITORY, URL_CHECKER } from '@application/di-tokens';
 import { JobListItem } from '@domain/job/job.entity';
 import type { IJobRepository } from '@domain/interfaces/job-repository.interface';
 import type { IUrlChecker } from '@domain/interfaces/url-checker.interface';
+import { JobStatus } from '@domain/enum/job.enums';
 
 const CONCURRENCY_PER_JOB = 5;
 const MAX_DELAY_MS = 10_000;
@@ -24,12 +25,15 @@ export class JobProcessorService {
             console.warn(`Job not found: ${jobId}`);
             return;
         }
+        job.processStart();
+        
         const limit = pLimit(CONCURRENCY_PER_JOB);
         await Promise.all(
             job.jobList
                 .filter((item) => !item.isCancelled())
                 .map((item) => limit(() => this.processItem(item))),
         );
+        job.processFinish();
     }
 
     private async processItem(item: JobListItem): Promise<void> {

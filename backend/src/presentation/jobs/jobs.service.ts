@@ -1,12 +1,12 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { CommandBus, QueryBus } from "@nestjs/cqrs";
-import { AddJobResponseDto, CancelJobResponseDto, JobItemResponseDto, JobsItemResponseDto } from "./jobs.dto";
+import { AddJobResponseDto, CancelJobResponseDto, JobItemResponseDto, JobResponseDto, JobsItemResponseDto } from "./jobs.dto";
 
 import { Job, JobListItem } from "@domain/job/job.entity";
-import { IJobItemInfo } from "@domain/interfaces/job-repository.interface";
+import { IJobInfo, IJobItemInfo } from "@domain/interfaces/job-repository.interface";
 
 import { GetJobsQuery } from "@application/job/queries/get-jobs.query";
-import { JobItemStatus } from "@domain/enum/job-item-status.enum";
+import { JobItemStatus } from "@domain/enum/job.enums";
 import { AddJobCommand } from "@application/job/commands/add-job.command";
 import { CancelJobCommand } from "@application/job/commands/cancel-job.command";
 import { GetJobQuery } from "@application/job/queries/get-job.query";
@@ -30,6 +30,8 @@ export class JobsService {
         const list: JobsItemResponseDto[] = jobs.map((job) => {
             return {
                 id: job.jobId,
+                status: job.status,
+                createdAt: job.createdAt,
                 count: job.jobList.length,
                 completed: job.jobList.filter((item) => item.status === JobItemStatus.COMPLETED).length,
                 failed: job.jobList.filter((item) => item.status === JobItemStatus.FAILED).length,
@@ -44,9 +46,9 @@ export class JobsService {
         return list;
     }
 
-    async getJob(jobId: string): Promise<JobItemResponseDto[]> {
+    async getJob(jobId: string): Promise<JobResponseDto> {
         const job: Job = await this.queryBus.execute(new GetJobQuery(jobId));
-        if(!job) throw new NotFoundException('Job not found');
+        if (!job) throw new NotFoundException('Job not found');
 
         const list: JobItemResponseDto[] = job?.jobList.map((item: JobListItem) => {
             const jobItemInfo: IJobItemInfo = item.getJobItemInfo();
@@ -60,11 +62,20 @@ export class JobsService {
                 duration: jobItemInfo.rqDuration,
             };
         });
-        return list
+        const jobInfo: IJobInfo = job.getJobInfo();
+        return {
+            id: jobInfo.jobId,
+            status: jobInfo.status,
+            createdAt: jobInfo.createdAt,
+            count: job.jobList.length,
+            completed: job.jobList.filter((item) => item.getJobItemInfo().status === JobItemStatus.COMPLETED).length,
+            failed: job.jobList.filter((item) => item.getJobItemInfo().status === JobItemStatus.FAILED).length,
+            list: list,
+        }
     }
 
     async cancelJob(jobId: string): Promise<CancelJobResponseDto> {
-        try{
+        try {
             await this.commandBus.execute(new CancelJobCommand(jobId));
             return {
                 message: 'Job cancelled',

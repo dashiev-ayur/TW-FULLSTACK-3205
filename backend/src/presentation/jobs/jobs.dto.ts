@@ -1,4 +1,4 @@
-import { JobItemStatus } from "@domain/enum/job-item-status.enum";
+import { JobItemStatus, JobStatus } from "@domain/enum/job.enums";
 import { IsArray, IsString, IsNotEmpty } from "class-validator";
 
 export class AddJobDto {
@@ -14,8 +14,15 @@ export class AddJobResponseDto {
 
 export class JobsItemResponseDto {
     id: string;
+    status: JobStatus;
+    createdAt: Date;
+    count: number;
+    completed: number;
+    failed: number;
     list: JobItemResponseDto[];
 }
+
+export class JobResponseDto extends JobsItemResponseDto {}
 
 export class JobItemResponseDto {
     url: string;

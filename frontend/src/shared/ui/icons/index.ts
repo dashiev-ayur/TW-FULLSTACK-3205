@@ -1,1 +1,2 @@
-export { JournalLogoIcon } from './JournalLogoIcon'
+export { CancelIcon } from './CancelIcon'
+export { LogoIcon } from './LogoIcon'

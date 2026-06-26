@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Post } from "@nestjs/common";
-import { AddJobDto, AddJobResponseDto, CancelJobResponseDto, JobItemResponseDto, JobsItemResponseDto } from "./jobs.dto";
+import { AddJobDto, AddJobResponseDto, CancelJobResponseDto, JobResponseDto, JobsItemResponseDto } from "./jobs.dto";
 import { Param } from "@nestjs/common";
 import { JobsService } from "./jobs.service";
 
@@ -20,7 +20,7 @@ export class JobsController {
     }
 
     @Get(':jobId')
-    async getJob(@Param('jobId') jobId: string): Promise<JobItemResponseDto[]> {
+    async getJob(@Param('jobId') jobId: string): Promise<JobResponseDto> {
         return await this.jobsService.getJob(jobId);
     }
 

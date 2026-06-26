@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react'
 
-export function JournalLogoIcon({ className, ...props }: SVGProps<SVGSVGElement>) {
+export function LogoIcon({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"

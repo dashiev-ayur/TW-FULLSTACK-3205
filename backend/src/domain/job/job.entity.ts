@@ -1,19 +1,24 @@
-import { JobItemStatus } from "../enum/job-item-status.enum";
+import { JobItemStatus, JobStatus } from "../enum/job.enums";
 import { IJobInfo, IJobItemInfo } from "../interfaces/job-repository.interface";
 
 export class Job {
   public readonly jobId: string;
   public readonly jobList: JobListItem[];
+  private status: JobStatus;
+  private createdAt: Date = new Date();
 
   constructor(jobId: string, urls: string[]) {
     this.jobId = jobId;
     this.jobList = urls.map((url) => new JobListItem(url));
+    this.status = JobStatus.CREATED;
   }
 
   getJobInfo(): IJobInfo {
     return {
       jobId: this.jobId,
       jobList: this.jobList.map((item) => item.getJobItemInfo()),
+      status: this.status,
+      createdAt: this.createdAt,
     };
   }
 
@@ -21,6 +26,15 @@ export class Job {
     this.jobList.forEach((item) => {
       if (item.canCancelled()) item.cancel();
     });
+    this.status = JobStatus.CANCELLED;
+  }
+
+  processStart(): void {
+    this.status = JobStatus.PROCESSING;
+  }
+
+  processFinish(): void {
+    this.status = JobStatus.COMPLETED;
   }
 }
 

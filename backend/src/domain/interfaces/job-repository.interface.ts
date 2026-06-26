@@ -1,4 +1,4 @@
-import { JobItemStatus } from "@domain/enum/job-item-status.enum";
+import { JobItemStatus, JobStatus } from "@domain/enum/job.enums";
 import { Job } from "../job/job.entity";
 
 export interface IJobRepository {
@@ -12,6 +12,8 @@ export interface IJobRepository {
 export interface IJobInfo {
     jobId: string;
     jobList: IJobItemInfo[];
+    status: JobStatus;
+    createdAt: Date;
 }
 
 export interface IJobItemInfo {
