@@ -1,15 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --text: #6b6375;
-  --bg: #fff;
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-
+  --bg: #f1f1f1;
+  --border: #e0e0e0;
   font: 16px/145% var(--sans);
   letter-spacing: 0.18px;
   color-scheme: light;
-  color: var(--text);
-  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -32,5 +29,15 @@
 
 body {
   margin: 0;
+  background: var(--bg);
 }
 
+.mainWrapper {
+  min-height: 100svh;
+  background-color: #fff;
+  border: 1px solid var(--border);
+  width: 960px;
+  margin: 0 auto;
+  padding: 32px;
+  box-sizing: border-box;
+}
